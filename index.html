@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>그리심ON예배 — 그리심교회 가정예배지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --text: #2F2A25;
+      --text-muted: #766D64;
+      --primary: #C87D55;
+      --primary-dark: #A9633E;
+      --accent: #4A6B53;
+      --accent-soft: #E8F0EA;
+      --border: #E6DDD0;
+      --shadow: 0 6px 20px rgba(47, 42, 37, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+
+    .serif { font-family: 'Noto Serif KR', serif; }
+
+    header {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F4ECE0 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .user-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    main {
+      max-width: 680px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .season-banner {
+      background: var(--accent-soft);
+      border: 1px solid #CFE0D4;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .season-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .season-date {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #F9EDE6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .scripture-box {
+      background: #FCF9F4;
+      border-left: 3px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .scripture-ref {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .drama-line {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+    .drama-line:last-child { border-bottom: none; }
+
+    .role {
+      min-width: 64px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .mission-box {
+      background: var(--surface-soft);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .prayer-box {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #3D352E;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Feed */
+    .feed-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .feed-author { font-weight: 700; }
+    .feed-time { font-size: 12px; color: var(--text-muted); }
+    .feed-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
+    }
+    .feed-msg { font-size: 14.5px; margin-bottom: 10px; }
+    .amen-btn {
+      background: #F9EDE6;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Ranking */
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-row.me { background: #FFF8F2; border-radius: 10px; }
+    .rank-left { display: flex; align-items: center; gap: 12px; }
+    .rank-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .rank-num.top { background: var(--primary); color: #fff; }
+    .rank-count { font-weight: 700; color: var(--accent); font-size: 15px; }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .nav-btn.active { color: var(--primary-dark); }
+    .nav-icon { font-size: 20px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 8px; }
+    .modal p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+    .input-field {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-sub">그리심교회 가정예배지</div>
+        <div class="brand-title serif">그리심ON예배</div>
+      </div>
+      <button class="user-pill" onclick="openLoginModal()">
+        <span>🏠</span>
+        <span id="currentUserLabel">가정 등록하기</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: 이번 주 예배지 -->
+    <section id="tab-worship">
+      <div class="season-banner">
+        <div>
+          <span class="season-badge" id="wSeason">대림절 2주차 · 자동 배포</span>
+          <div style="font-size:14px; font-weight:700; margin-top:4px;" id="wTitle">빛으로 오신 평화의 왕</div>
+        </div>
+        <div class="season-date" id="wDate">2026.12.07(월) 발행</div>
+      </div>
+
+      <div class="card">
+        <span class="step-label">1. 가정이 함께 읽는 새한글성경</span>
+        <h2 class="serif" id="wScriptureTitle">기뻐하고 또 기뻐하라</h2>
+        <div class="scripture-box">
+          <span id="wScriptureText">“한 아기가 우리를 위해 태어났고, 한 아들이 우리에게 주어졌습니다. 그의 어깨 위에는 통치권이 놓여 있습니다. 그의 이름은 ‘놀라운 조언자’, ‘전능하신 하나님’, ‘영원하신 아버지’, ‘평화의 왕’이라 불릴 것입니다.”</span>
+          <div class="scripture-ref" id="wScriptureRef">이사야 9장 6절 (새한글성경)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-label">2. 성경 속 인물 극 대본 (4인 · 8줄)</span>
+        <h2 id="wDramaTitle">어둠 속에 비친 약속의 빛</h2>
+        <div id="wDramaList">
+          <div class="drama-line"><span class="role">백성1</span><span>이사야 선지자님, 전쟁과 어둠이 언제쯤 끝날까요?</span></div>
+          <div class="drama-line"><span class="role">이사야</span><span>두려워하지 마십시오. 하나님께서 우리를 위해 한 아기를 보내십니다.</span></div>
+          <div class="drama-line"><span class="role">백성2</span><span>아기라고요? 힘없는 아기가 어떻게 우리를 구원하나요?</span></div>
+          <div class="drama-line"><span class="role">이사야</span><span>그 아기의 어깨 위에 하나님의 통치권이 놓여 있기 때문입니다.</span></div>
+          <div class="drama-line"><span class="role">백성3</span><span>그분의 이름은 무엇이라 불리나요?</span></div>
+          <div class="drama-line"><span class="role">이사야</span><span>‘놀라운 조언자’, ‘전능하신 하나님’, 그리고 ‘평화의 왕’이십니다.</span></div>
+          <div class="drama-line"><span class="role">백성1</span><span>진정한 평화를 주실 왕이 오신다니 마음에 새 소망이 생깁니다!</span></div>
+          <div class="drama-line"><span class="role">백성2·3</span><span>“평화의 왕이여, 어서 오셔서 우리를 다스려 주소서!”</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-label">3. 이번 주 가정 생활미션</span>
+        <h2 id="wMissionTitle">하루 한 번 ‘평화의 말’ 건네기</h2>
+        <div class="mission-box" id="wMissionText">
+          이번 주에는 가족 중 한 사람에게 “고마워”, “미안해”, “사랑해” 중 한 마디를 꼭 눈을 맞추며 건네고, 작은 간식이나 쪽지를 나누어 보세요.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-label">4. 마무리 기도문</span>
+        <div class="prayer-box serif" id="wPrayerText">
+          “평화의 왕으로 이 땅에 오신 예수님, 오늘 우리 가정이 함께 모여 말씀을 읽고 예배하게 하시니 감사합니다. 바쁜 일상 속에서도 서로의 마음을 다독이며, 예수님이 주시는 참된 평화를 누리는 우리 가정이 되게 해 주세요. 예수님의 이름으로 기도합니다. 아멘.”
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="openCheckinModal()">📸 예배 완료 &amp; 인증샷 올리기</button>
+    </section>
+
+    <!-- TAB 2: 은혜 나눔 피드 -->
+    <section id="tab-feed" class="hidden">
+      <div class="card" style="padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:700; font-size:15px;">우리 교회 가정예배 나눔</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">인증샷을 올리면 자동으로 출석이 체크됩니다.</div>
+        </div>
+        <button class="btn-secondary" onclick="openCheckinModal()">+ 인증하기</button>
+      </div>
+      <div id="feedList"><p style="text-align:center; color:var(--text-muted); padding:20px;">나눔을 불러오는 중...</p></div>
+    </section>
+
+    <!-- TAB 3: 출석 순위 -->
+    <section id="tab-rank" class="hidden">
+      <div class="card">
+        <h2>🏆 이번 달 가정예배 출석 순위</h2>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">순위는 경쟁이 아니라 서로를 격려하기 위한 은혜의 발자국입니다.</p>
+        <div id="rankList"><p style="text-align:center; color:var(--text-muted); padding:20px;">순위를 불러오는 중...</p></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('worship', this)">
+      <span class="nav-icon">📖</span>
+      <span>이번 주 예배</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('feed', this)">
+      <span class="nav-icon">🖼️</span>
+      <span>은혜 나눔</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('rank', this)">
+      <span class="nav-icon">🏆</span>
+      <span>출석 순위</span>
+    </button>
+  </nav>
+
+  <!-- 간편 가입 모달 -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>간편 가정 등록</h3>
+      <p>문자인증이나 복잡한 절차 없이 가정 이름(또는 닉네임)만으로 바로 참여할 수 있습니다.</p>
+      <input id="familyNameInput" class="input-field" type="text" placeholder="예: 김믿음 가정 / 박소망" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-secondary" onclick="closeModal('loginModal')">닫기</button>
+        <button class="btn-primary" style="width:auto; padding:10px 18px; font-size:14px;" onclick="saveUser()">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인증샷 업로드 모달 -->
+  <div id="checkinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>예배 완료 인증샷 올리기</h3>
+      <p>예배드리는 모습이나 성경책, 생활미션 인증 사진을 올려주세요.</p>
+      <input id="photoInput" class="input-field" type="file" accept="image/*" />
+      <input id="noteInput" class="input-field" type="text" placeholder="오늘 예배 소감을 한 줄로 남겨주세요" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-secondary" onclick="closeModal('checkinModal')">취소</button>
+        <button id="submitBtn" class="btn-primary" style="width:auto; padding:10px 18px; font-size:14px;" onclick="submitCheckin()">출석 완료하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc,
+      increment, query, orderBy, limit, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // [중요] 2단계에서 복사한 본인의 firebaseConfig 내용으로 아래를 교체하세요!
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyATjr0R_Wzf9RsnQDawS4MGaDn_AQ52HtY",
+      authDomain: "gerizim-worship.firebaseapp.com",
+      projectId: "gerizim-worship",
+      storageBucket: "gerizim-worship.firebasestorage.app",
+      messagingSenderId: "437907772939",
+      appId: "1:437907772939:web:beefa23586da29afd3990e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = localStorage.getItem('jeil_user') || '';
+    document.getElementById('currentUserLabel').textContent = currentUser || '가정 등록하기';
+
+    // 익명 로그인 (문자인증 없음, 비용 0원)
+    signInAnonymously(auth).catch(err => console.error("로그인 오류:", err));
+
+    // 1. 이번 주 예배지 불러오기 (Firestore 'worship/current' 문서가 있으면 자동 반영)
+    async function loadWeeklyWorship() {
+      try {
+        const snap = await getDoc(doc(db, 'worship', 'current'));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.season) document.getElementById('wSeason').textContent = d.season;
+          if (d.title) document.getElementById('wTitle').textContent = d.title;
+          if (d.date) document.getElementById('wDate').textContent = d.date;
+          if (d.scriptureTitle) document.getElementById('wScriptureTitle').textContent = d.scriptureTitle;
+          if (d.scriptureText) document.getElementById('wScriptureText').textContent = d.scriptureText;
+          if (d.scriptureRef) document.getElementById('wScriptureRef').textContent = d.scriptureRef;
+          if (d.dramaTitle) document.getElementById('wDramaTitle').textContent = d.dramaTitle;
+          if (Array.isArray(d.dramaLines)) {
+            document.getElementById('wDramaList').innerHTML = d.dramaLines.map(line =>
+              `<div class="drama-line"><span class="role">${line.role}</span><span>${line.text}</span></div>`
+            ).join('');
+          }
+          if (d.missionTitle) document.getElementById('wMissionTitle').textContent = d.missionTitle;
+          if (d.missionText) document.getElementById('wMissionText').textContent = d.missionText;
+          if (d.prayerText) document.getElementById('wPrayerText').textContent = d.prayerText;
+        }
+      } catch (e) {
+        console.log("기본 예배지 표시:", e);
+      }
+    }
+    loadWeeklyWorship();
+
+    // 2. 은혜 나눔 피드 실시간 구독
+    const feedQuery = query(collection(db, 'feed'), orderBy('createdAt', 'desc'), limit(30));
+    onSnapshot(feedQuery, (snapshot) => {
+      const el = document.getElementById('feedList');
+      if (snapshot.empty) {
+        el.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted);">아직 올라온 인증샷이 없습니다. 첫 번째 은혜를 나누어 주세요!</div>';
+        return;
+      }
+      el.innerHTML = snapshot.docs.map(docSnap => {
+        const item = docSnap.data();
+        return `
+          <div class="feed-item">
+            <div class="feed-head">
+              <span class="feed-author">🏠 ${item.author}</span>
+              <span class="feed-time">${item.timeLabel || '방금 전'}</span>
+            </div>
+            ${item.img ? `<img class="feed-img" src="${item.img}" alt="예배 인증샷" />` : ''}
+            <div class="feed-msg">${item.msg}</div>
+            <button class="amen-btn" onclick="addAmen('${docSnap.id}')">🙏 아멘 ${item.amens || 0}</button>
+          </div>
+        `;
+      }).join('');
+    });
+
+    // 3. 출석 순위 실시간 구독
+    const rankQuery = query(collection(db, 'ranks'), orderBy('count', 'desc'), limit(50));
+    onSnapshot(rankQuery, (snapshot) => {
+      const el = document.getElementById('rankList');
+      if (snapshot.empty) {
+        el.innerHTML = '<p style="text-align:center; color:var(--text-muted);">아직 출석 기록이 없습니다.</p>';
+        return;
+      }
+      el.innerHTML = snapshot.docs.map((docSnap, idx) => {
+        const r = docSnap.data();
+        const isMe = r.name === currentUser;
+        return `
+          <div class="rank-row ${isMe ? 'me' : ''}">
+            <div class="rank-left">
+              <div class="rank-num ${idx < 3 ? 'top' : ''}">${idx + 1}</div>
+              <div style="font-weight:700; font-size:14.5px;">${r.name} ${isMe ? '(우리 가정)' : ''}</div>
+            </div>
+            <div class="rank-count">${r.count}회 출석</div>
+          </div>
+        `;
+      }).join('');
+    });
+
+    // 사진 자동 압축 (Storage 없이 무료 Firestore에 안전하게 저장하기 위함)
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 640;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 전역 함수 등록
+    window.switchTab = (name, btn) => {
+      ['worship', 'feed', 'rank'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+
+    window.openLoginModal = () => {
+      document.getElementById('familyNameInput').value = currentUser;
+      document.getElementById('loginModal').classList.add('open');
+    };
+
+    window.openCheckinModal = () => {
+      if (!currentUser) { openLoginModal(); return; }
+      document.getElementById('checkinModal').classList.add('open');
+    };
+
+    window.closeModal = (id) => {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    window.saveUser = async () => {
+      const val = document.getElementById('familyNameInput').value.trim();
+      if (!val) return alert('가정 이름이나 닉네임을 입력해주세요.');
+      currentUser = val;
+      localStorage.setItem('jeil_user', currentUser);
+      document.getElementById('currentUserLabel').textContent = currentUser;
+      await setDoc(doc(db, 'ranks', currentUser), { name: currentUser, count: increment(0) }, { merge: true });
+      closeModal('loginModal');
+    };
+
+    window.addAmen = async (docId) => {
+      await updateDoc(doc(db, 'feed', docId), { amens: increment(1) });
+    };
+
+    window.submitCheckin = async () => {
+      const btn = document.getElementById('submitBtn');
+      const fileInput = document.getElementById('photoInput');
+      const note = document.getElementById('noteInput').value.trim() || '이번 주 가정예배를 은혜 가운데 마쳤습니다!';
+      btn.disabled = true;
+      btn.textContent = '올리는 중...';
+
+      try {
+        let imgData = '';
+        if (fileInput.files && fileInput.files[0]) {
+          imgData = await compressImage(fileInput.files[0]);
+        }
+        const now = new Date();
+        const timeLabel = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        await addDoc(collection(db, 'feed'), {
+          author: currentUser,
+          msg: note,
+          img: imgData,
+          amens: 1,
+          timeLabel,
+          createdAt: serverTimestamp()
+        });
+
+        await setDoc(doc(db, 'ranks', currentUser), {
+          name: currentUser,
+          count: increment(1)
+        }, { merge: true });
+
+        closeModal('checkinModal');
+        document.getElementById('noteInput').value = '';
+        document.getElementById('photoInput').value = '';
+        alert('출석 체크와 은혜 나눔이 완료되었습니다!');
+      } catch (e) {
+        alert('저장 중 오류가 발생했습니다. firebaseConfig 설정을 확인해 주세요.');
+        console.error(e);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '출석 완료하기';
+      }
+    };
+  </script>
+</body>
+</html>
