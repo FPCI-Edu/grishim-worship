@@ -1,0 +1,28 @@
+name: 매주 월요일 가정예배지 자동 생성 및 배포
+
+on:
+  schedule:
+    # 매주 일요일 21:00 UTC = 한국시간(KST) 매주 월요일 오전 06:00
+    - cron: '0 21 * * 0'
+  workflow_dispatch: # GitHub에서 수동으로 바로 테스트 실행할 수 있는 버튼 추가
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 필요한 라이브러리 설치
+        run: pip install firebase-admin
+
+      - name: 이번 주 예배지 생성 및 Firestore 업로드
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python generate_worship.py
